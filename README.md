@@ -38,3 +38,6 @@ Lightweight corporate landing page and custom-CSS CMS built with **Laravel 11**,
    ```bash
    mysqldump -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USERNAME" -p"$DB_PASSWORD" "$DB_DATABASE" > database/netrika.sql
    ```
+# netrika-corporate-website
+Corporate Website Assignment - Laravel, PHP, MySQL
+>>>>>>> 12ec1bffb80bd713177b429997902dc03761b2ac
