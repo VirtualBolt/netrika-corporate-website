@@ -44,7 +44,7 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `admins` WRITE;
 /*!40000 ALTER TABLE `admins` DISABLE KEYS */;
 INSERT INTO `admins` VALUES
-(1,'admin','Netrika Administrator','$2y$12$5IpqdFBNIazQsnEg/J4jb.JKqYcQ7Y362tSMw8NjjnLsFaahotHQO',NULL,'2026-12-18 18:48:54','2026-12-18 18:48:54');
+(1,'admin','Netrika Administrator','$2y$12$5IpqdFBNIazQsnEg/J4jb.JKqYcQ7Y362tSMw8NjjnLsFaahotHQO','BQpYyY59R0z4y7y198JaDP5yibnHXustZJpJ1dnVnDkwOYDk97n6QW3Ij2tH','2026-12-18 18:48:54','2026-12-18 18:48:54');
 /*!40000 ALTER TABLE `admins` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -103,7 +103,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=64584;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=135673;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -117,7 +117,8 @@ INSERT INTO `migrations` VALUES
 (1,'2026_01_01_000001_create_admins_table',1),
 (2,'2026_01_01_000002_create_services_table',1),
 (3,'2026_01_01_000003_create_site_settings_table',1),
-(4,'2026_01_01_000004_create_contact_messages_table',1);
+(4,'2026_01_01_000004_create_contact_messages_table',1),
+(64584,'2026_12_21_000001_create_uploaded_images_table',2);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -186,7 +187,7 @@ CREATE TABLE `site_settings` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   UNIQUE KEY `site_settings_key_unique` (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=60001;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -199,7 +200,7 @@ LOCK TABLES `site_settings` WRITE;
 INSERT INTO `site_settings` VALUES
 (1,'phone','+91 98765 43210','2026-12-18 18:49:05','2026-12-18 18:49:05'),
 (2,'email','info@netrika.com','2026-12-18 18:49:06','2026-12-18 18:49:06'),
-(3,'location','noida','2026-12-18 18:49:07','2026-12-18 20:25:21'),
+(3,'location','Gurgaon','2026-12-18 18:49:07','2026-12-21 15:56:44'),
 (4,'hero_eyebrow','STRATEGY • TECHNOLOGY • TRANSFORMATION','2026-12-18 18:49:08','2026-12-18 18:49:08'),
 (5,'hero_title','Building a Smarter Future','2026-12-18 18:49:09','2026-12-18 18:49:09'),
 (6,'hero_title_highlight','Together','2026-12-18 18:49:11','2026-12-18 18:49:11'),
@@ -220,8 +221,44 @@ INSERT INTO `site_settings` VALUES
 (21,'cta_band_title','Ready to Transform Your Business?','2026-12-18 18:49:24','2026-12-18 18:49:24'),
 (22,'cta_band_text','Partner with Netrika for expert guidance and innovative solutions.','2026-12-18 18:49:25','2026-12-18 18:49:25'),
 (23,'footer_tagline','Strategy. Technology. Transformation.','2026-12-18 18:49:26','2026-12-18 18:49:26'),
-(24,'footer_copyright','© 2026 Netrika Consulting. All rights reserved.','2026-12-18 18:49:27','2026-12-18 18:49:27');
+(24,'footer_copyright','© 2026 Netrika Consulting. All rights reserved.','2026-12-18 18:49:27','2026-12-18 18:49:27'),
+(30002,'hero_video_url','https://youtu.be/uAoIlrmhKVA?si=5AsJtITEoxOh6zCH','2026-12-21 15:56:45','2026-12-21 15:56:45'),
+(30003,'services_display_count','5','2026-12-21 15:56:47','2026-12-21 15:56:47'),
+(30004,'case_studies_display_count','3','2026-12-21 15:56:50','2026-12-21 15:56:50'),
+(30005,'blog_display_count','3','2026-12-21 15:56:51','2026-12-21 15:56:51'),
+(30006,'footer_services_count','5','2026-12-21 15:56:51','2026-12-21 15:56:51');
 /*!40000 ALTER TABLE `site_settings` ENABLE KEYS */;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `uploaded_images`
+--
+
+DROP TABLE IF EXISTS `uploaded_images`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `uploaded_images` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mime` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'image/webp',
+  `data` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
+  UNIQUE KEY `uploaded_images_path_unique` (`path`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `uploaded_images`
+--
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `uploaded_images` WRITE;
+/*!40000 ALTER TABLE `uploaded_images` DISABLE KEYS */;
+/*!40000 ALTER TABLE `uploaded_images` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -235,4 +272,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-21 14:03:56
+-- Dump completed on 2026-12-21 16:11:54
