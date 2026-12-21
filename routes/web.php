@@ -9,6 +9,40 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
+// Serve uploaded public storage files from disk (local) OR MySQL uploaded_images table (Vercel)
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+
+    // Prevent path traversal
+    if (str_contains($cleanPath, '..')) {
+        abort(404);
+    }
+
+    $baseDir = realpath(storage_path('app/public'));
+    $fullPath = $baseDir ? realpath($baseDir . DIRECTORY_SEPARATOR . $cleanPath) : false;
+
+    if ($baseDir && $fullPath && str_starts_with($fullPath, $baseDir . DIRECTORY_SEPARATOR) && is_file($fullPath)) {
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=31536000',
+        ]);
+    }
+
+    $record = \App\Models\UploadedImage::where('path', $cleanPath)->first();
+    if (! $record) {
+        abort(404);
+    }
+
+    $binary = base64_decode($record->data, true);
+    if ($binary === false) {
+        abort(404);
+    }
+
+    return response($binary, 200, [
+        'Content-Type' => $record->mime ?: 'image/webp',
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('storage.fallback');
+
 // Public Landing Page & Contact Submission
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/contact', [ContactController::class, 'store'])

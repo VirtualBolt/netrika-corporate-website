@@ -73,7 +73,7 @@ CREATE TABLE `contact_messages` (
   KEY `contact_messages_service_id_foreign` (`service_id`),
   KEY `contact_messages_is_read_index` (`is_read`),
   CONSTRAINT `contact_messages_service_id_foreign` FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -83,6 +83,9 @@ CREATE TABLE `contact_messages` (
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `contact_messages` WRITE;
 /*!40000 ALTER TABLE `contact_messages` DISABLE KEYS */;
+INSERT INTO `contact_messages` VALUES
+(1,'Test User','test@netrika.com','9999999999',NULL,'General Consultation','Testing contact form to TiDB Cloud','127.0.0.1',1,'2026-12-18 18:51:44','2026-12-18 18:57:06'),
+(2,'harshraj dixit','arctickart.official@gmail.com','06299541314',2,'Risk & Compliance','hiii gfdcty ytfty htfy yty','127.0.0.1',1,'2026-12-18 19:01:33','2026-12-18 19:03:06');
 /*!40000 ALTER TABLE `contact_messages` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -196,7 +199,7 @@ LOCK TABLES `site_settings` WRITE;
 INSERT INTO `site_settings` VALUES
 (1,'phone','+91 98765 43210','2026-12-18 18:49:05','2026-12-18 18:49:05'),
 (2,'email','info@netrika.com','2026-12-18 18:49:06','2026-12-18 18:49:06'),
-(3,'location','Gurugram, India','2026-12-18 18:49:07','2026-12-18 18:49:07'),
+(3,'location','noida','2026-12-18 18:49:07','2026-12-18 20:25:21'),
 (4,'hero_eyebrow','STRATEGY • TECHNOLOGY • TRANSFORMATION','2026-12-18 18:49:08','2026-12-18 18:49:08'),
 (5,'hero_title','Building a Smarter Future','2026-12-18 18:49:09','2026-12-18 18:49:09'),
 (6,'hero_title_highlight','Together','2026-12-18 18:49:11','2026-12-18 18:49:11'),
@@ -232,4 +235,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-18 18:50:10
+-- Dump completed on 2026-12-21 14:03:56

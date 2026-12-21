@@ -1,5 +1,14 @@
 <?php
 
+$sslCa = env('MYSQL_ATTR_SSL_CA');
+if ($sslCa) {
+    if (! file_exists($sslCa) && file_exists(base_path($sslCa))) {
+        $sslCa = base_path($sslCa);
+    } elseif (! file_exists($sslCa) && file_exists(base_path('certs/ca.pem'))) {
+        $sslCa = base_path('certs/ca.pem');
+    }
+}
+
 return [
     'default' => env('DB_CONNECTION', 'mysql'),
 
@@ -17,8 +26,8 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => env('MYSQL_ATTR_SSL_CA') ? true : null,
+                PDO::MYSQL_ATTR_SSL_CA => $sslCa,
+                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => $sslCa ? true : null,
             ], static fn ($v) => $v !== null && $v !== '') : [],
         ],
     ],
@@ -28,4 +37,3 @@ return [
         'update_date_on_publish' => true,
     ],
 ];
-

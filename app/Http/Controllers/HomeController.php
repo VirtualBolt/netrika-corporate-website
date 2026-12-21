@@ -12,11 +12,16 @@ class HomeController extends Controller
     {
         $settings = SiteSetting::getAllKeyed();
         $allServices = Service::active()->ordered()->get();
-        $featuredServices = $allServices->where('is_featured', true)->take(5);
 
-        if ($featuredServices->isEmpty()) {
-            $featuredServices = $allServices->take(5);
+        $displayCount = max(1, min(12, (int) ($settings['services_display_count'] ?? 5)));
+        $featuredServices = $allServices->where('is_featured', true);
+
+        if ($featuredServices->count() < $displayCount) {
+            $extra = $allServices->where('is_featured', false);
+            $featuredServices = $featuredServices->concat($extra);
         }
+
+        $featuredServices = $featuredServices->take($displayCount);
 
         return view('home', [
             'settings' => $settings,

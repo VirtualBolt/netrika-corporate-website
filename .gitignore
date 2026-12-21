@@ -7,3 +7,5 @@
 *.pem
 *.crt
 
+.vercel
+.env*
