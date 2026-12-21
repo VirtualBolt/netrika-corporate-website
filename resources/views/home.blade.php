@@ -55,153 +55,7 @@
         ],
     ];
 
-    $subServiceGroups = [
-        'forensic-investigations' => [
-            'label' => 'Forensic Investigations',
-            'items' => [
-                [
-                    'title' => 'Anti-Money Laundering (AML) and Know Your Customers (KYC)',
-                    'short' => 'Strengthen financial crime controls with end-to-end AML compliance reviews, transaction monitoring, and enhanced KYC verification.',
-                    'points' => [
-                        'Customer Due Diligence (CDD) & Enhanced Due Diligence (EDD)',
-                        'Suspicious transaction analysis & regulatory reporting support',
-                        'AML policy design, risk scoring & internal audit readiness',
-                        'Sanctions, PEP & adverse media screening workflows',
-                    ],
-                ],
-                [
-                    'title' => 'Credit card Frauds',
-                    'short' => 'Rapid investigation of card-not-present, skimming, identity theft, and internal payment-channel fraud to minimize financial loss.',
-                    'points' => [
-                        'Compromised card & merchant transaction trail reconstruction',
-                        'Chargeback dispute evidence & root-cause analysis',
-                        'Insider collusion & payment gateway vulnerability review',
-                        'Preventive fraud control recommendations & reporting',
-                    ],
-                ],
-                [
-                    'title' => 'E-discovery & Cyber Forensics',
-                    'short' => 'Court-admissible digital evidence collection, forensic imaging, and e-discovery review with strict chain-of-custody standards.',
-                    'points' => [
-                        'Laptop, server, cloud & mobile device forensic acquisition',
-                        'Deleted data recovery, email & chat artifact analysis',
-                        'Legal hold management & e-discovery document production',
-                        'Data exfiltration, IP theft & insider-threat investigations',
-                    ],
-                ],
-                [
-                    'title' => 'Mystery Shopping/Mystery Audit',
-                    'short' => 'Discreet on-ground and digital audits to evaluate compliance, customer experience, cash handling, and ethical standards.',
-                    'points' => [
-                        'Undercover branch, retail & dealership compliance checks',
-                        'Sales ethics, mis-selling & SOP adherence audits',
-                        'Call center & digital customer journey evaluations',
-                        'Actionable scorecard reporting with photographic proof',
-                    ],
-                ],
-            ],
-        ],
-        'due-diligence' => [
-            'label' => 'Due Diligence',
-            'items' => [
-                [
-                    'title' => 'Corporate Due Diligence Service',
-                    'short' => 'Comprehensive pre-investment and M&A intelligence covering corporate ownership, litigation, regulatory filings, and market standing.',
-                    'points' => [
-                        'Beneficial ownership & group structure mapping',
-                        'Civil, criminal & regulatory litigation history checks',
-                        'Financial health, insolvency & lien/charge verification',
-                        'Discreet industry source & reputation checks',
-                    ],
-                ],
-                [
-                    'title' => 'Counterparty Due Diligence',
-                    'short' => 'Vet vendors, distributors, joint-venture partners, and agents before onboarding to reduce operational and compliance exposure.',
-                    'points' => [
-                        'Third-party registration, licensing & tax verification',
-                        'Global sanctions, watchlists & debarment screening',
-                        'FCPA / UKBA anti-bribery risk evaluation',
-                        'Ongoing monitoring alerts for adverse changes',
-                    ],
-                ],
-                [
-                    'title' => 'Integrity Due Diligence',
-                    'short' => 'Deep reputational and ethical background checks on promoters, executives, and key decision-makers across jurisdictions.',
-                    'points' => [
-                        'Political exposure (PEP) & conflict-of-interest checks',
-                        'Adverse media, social footprint & controversy screening',
-                        'Human-source inquiries on leadership integrity',
-                        'Executive summary risk ratings for boards & investors',
-                    ],
-                ],
-                [
-                    'title' => 'NGO Due Diligence Service',
-                    'short' => 'Verify credibility, governance, funding transparency, and statutory compliance of NGOs and CSR implementation partners.',
-                    'points' => [
-                        'Trust/society registration, 12A, 80G & FCRA checks',
-                        'On-site project & beneficiary verification audits',
-                        'Trustee background & related-party conflict reviews',
-                        'Fund-utilization integrity & CSR compliance reporting',
-                    ],
-                ],
-            ],
-        ],
-        'security-risk-consulting' => [
-            'label' => 'Security & Risk Consulting',
-            'items' => [
-                [
-                    'title' => 'Crisis Management and Business Continuity Planning',
-                    'short' => 'Build resilient response playbooks, crisis command structures, and BCP/DR plans to keep critical operations running.',
-                    'points' => [
-                        'Business Impact Analysis (BIA) & risk assessment',
-                        'Crisis management manuals & escalation matrices',
-                        'Tabletop simulations & emergency response drills',
-                        'ISO 22301-aligned continuity & recovery frameworks',
-                    ],
-                ],
-                [
-                    'title' => 'Embedded Resources',
-                    'short' => 'Deploy experienced security, risk, and compliance specialists directly inside your organization for seamless operational support.',
-                    'points' => [
-                        'On-site regional security managers & analysts',
-                        'Risk, investigation & compliance program coordinators',
-                        'Flexible short-term and long-term deployment models',
-                        'Backed by Netrika’s central intelligence & advisory team',
-                    ],
-                ],
-                [
-                    'title' => 'Executive Protection',
-                    'short' => 'Discreet, intelligence-led close protection, journey management, and travel risk support for leadership and VIPs.',
-                    'points' => [
-                        'Threat assessments & advance route reconnaissance',
-                        'Trained close protection officers & secure transport',
-                        'Event, AGM & high-profile visit security planning',
-                        '24/7 travel advisory & emergency extraction coordination',
-                    ],
-                ],
-                [
-                    'title' => 'Security Audits',
-                    'short' => 'Independent physical and procedural audits for corporate offices, plants, warehouses, and data centers to close security gaps.',
-                    'points' => [
-                        'Site Threat & Vulnerability Risk Assessments (TVRA)',
-                        'Guard force, access control & CCTV effectiveness review',
-                        'Supply-chain, cargo & warehouse security audits',
-                        'Prioritized remediation roadmap with cost benchmarks',
-                    ],
-                ],
-                [
-                    'title' => 'Security and Engineering Design',
-                    'short' => 'End-to-end physical security architecture, electronic surveillance design, and integrated command-center engineering.',
-                    'points' => [
-                        'Perimeter protection, ACS & IP CCTV system design',
-                        'SOC / Command Center layout & technology specification',
-                        'BOQ preparation, vendor evaluation & tender support',
-                        'Project supervision, commissioning & acceptance testing',
-                    ],
-                ],
-            ],
-        ],
-    ];
+    $subServiceGroups = config('subservices', []);
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -213,7 +67,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=3">
 </head>
 <body>
 
@@ -245,10 +99,10 @@
             <span class="topbar-item"><svg class="i"><use href="#pin"/></svg> {{ $settings['location'] ?? 'Gurugram, India' }}</span>
         </div>
         <div class="topbar-soc">
-            <a href="#contact" aria-label="LinkedIn">in</a>
-            <a href="#contact" aria-label="X">X</a>
-            <a href="#contact" aria-label="YouTube">▶</a>
-            <a href="#contact" aria-label="Facebook">f</a>
+            <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+            <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+            <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+            <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
         </div>
     </div>
 </div>
@@ -278,12 +132,7 @@
                                 <a href="#sub-services">{{ $group['label'] }} <span class="sub-arrow">›</span></a>
                                 <div class="dd-sub">
                                     @foreach($group['items'] as $sub)
-                                        <a href="#sub-services"
-                                           data-sub-detail
-                                           data-category="{{ $group['label'] }}"
-                                           data-title="{{ $sub['title'] }}"
-                                           data-desc="{{ $sub['short'] }}"
-                                           data-points="{{ implode('|', $sub['points']) }}">{{ $sub['title'] }}</a>
+                                        <a href="{{ route('subservices.show', $sub['slug']) }}">{{ $sub['title'] }}</a>
                                     @endforeach
                                 </div>
                             </div>
@@ -421,12 +270,7 @@
                             <h3>{{ $sub['title'] }}</h3>
                             <p>{{ $sub['short'] }}</p>
                             <div class="sub-card-actions">
-                                <a href="#"
-                                   data-sub-detail
-                                   data-category="{{ $group['label'] }}"
-                                   data-title="{{ $sub['title'] }}"
-                                   data-desc="{{ $sub['short'] }}"
-                                   data-points="{{ implode('|', $sub['points']) }}">View Details →</a>
+                                <a href="{{ route('subservices.show', $sub['slug']) }}">View Details →</a>
                                 <a href="#contact"
                                    class="sub-enquire"
                                    data-open-contact
@@ -649,10 +493,10 @@
             <div>
                 <h5>Connect With Us</h5>
                 <div class="soc2">
-                    <a href="#contact" aria-label="LinkedIn">in</a>
-                    <a href="#contact" aria-label="X">X</a>
-                    <a href="#contact" aria-label="YouTube">▶</a>
-                    <a href="#contact" aria-label="Facebook">f</a>
+                    <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                    <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+                    <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+                    <a href="https://www.netrika.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
                 </div>
                 <p style="margin-bottom:6px"><svg class="i"><use href="#mail"/></svg> {{ $settings['email'] ?? 'info@netrika.com' }}</p>
                 <p><svg class="i"><use href="#phone"/></svg> {{ $settings['phone'] ?? '+91 98765 43210' }}</p>
@@ -748,6 +592,6 @@
     </div>
 </div>
 
-<script src="{{ asset('js/main.js') }}?v=2"></script>
+<script src="{{ asset('js/main.js') }}?v=3"></script>
 </body>
 </html>

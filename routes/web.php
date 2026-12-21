@@ -45,6 +45,33 @@ Route::get('/storage/{path}', function (string $path) {
 
 // Public Landing Page & Contact Submission
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sub-services/{slug}', function (string $slug) {
+    $groups = config('subservices', []);
+    foreach ($groups as $groupKey => $group) {
+        foreach ($group['items'] as $item) {
+            if ($item['slug'] === $slug) {
+                $related = array_values(array_filter(
+                    $group['items'],
+                    static fn (array $i) => $i['slug'] !== $slug
+                ));
+
+                return view('subservice', [
+                    'subService' => $item,
+                    'groupKey' => $groupKey,
+                    'groupLabel' => $group['label'],
+                    'groupHeroImage' => $group['hero_image'] ?? 'images/hero1.jpg',
+                    'relatedItems' => $related,
+                    'subServiceGroups' => $groups,
+                    'settings' => \App\Models\SiteSetting::getAllKeyed(),
+                    'allServices' => \App\Models\Service::active()->ordered()->get(),
+                ]);
+            }
+        }
+    }
+
+    abort(404);
+})->name('subservices.show');
+
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('contact.store');
