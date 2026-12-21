@@ -10,20 +10,25 @@ class ImageService
 {
     public function storeServiceImage(UploadedFile $file, ?string $oldPath = null): string
     {
+        return $this->storeImage($file, 'services', $oldPath, 1000);
+    }
+
+    public function storeImage(UploadedFile $file, string $folder = 'homepage', ?string $oldPath = null, int $maxWidth = 1600): string
+    {
         $disk = Storage::disk('public');
-        if (! $disk->exists('services')) {
-            $disk->makeDirectory('services');
+        if (! $disk->exists($folder)) {
+            $disk->makeDirectory($folder);
         }
 
-        $filename = 'services/' . Str::uuid() . '.webp';
+        $filename = trim($folder, '/') . '/' . Str::uuid() . '.webp';
         $targetPath = $disk->path($filename);
 
-        if (function_exists('imagewebp') && $this->convertWithGd($file->getRealPath(), $targetPath)) {
+        if (function_exists('imagewebp') && $this->convertWithGd($file->getRealPath(), $targetPath, $maxWidth)) {
             $this->delete($oldPath);
             return $filename;
         }
 
-        $stored = $file->store('services', 'public');
+        $stored = $file->store($folder, 'public');
         $this->delete($oldPath);
 
         return $stored;
@@ -40,7 +45,7 @@ class ImageService
         }
     }
 
-    private function convertWithGd(string $sourcePath, string $targetPath): bool
+    private function convertWithGd(string $sourcePath, string $targetPath, int $maxWidth = 1000): bool
     {
         $info = @getimagesize($sourcePath);
         if (! $info) {
@@ -60,7 +65,6 @@ class ImageService
 
         $width = imagesx($src);
         $height = imagesy($src);
-        $maxWidth = 1000;
 
         if ($width > $maxWidth) {
             $newWidth = $maxWidth;

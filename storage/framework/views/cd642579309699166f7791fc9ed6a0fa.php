@@ -1,3 +1,208 @@
+<?php
+    $mediaUrl = fn (string $key, string $default): string => !empty($settings[$key])
+        ? asset('storage/' . ltrim($settings[$key], '/'))
+        : asset($default);
+
+    $heroVideoUrl = $settings['hero_video_url'] ?? 'https://youtu.be/uAoIlrmhKVA?si=5AsJtITEoxOh6zCH';
+    $ctaBgUrl = $mediaUrl('cta_network_image', 'images/cta-network.jpg');
+    $servicesCols = max(1, min(5, $featuredServices->count() ?: 5));
+    $caseCount = max(0, min(3, (int) ($settings['case_studies_display_count'] ?? 3)));
+    $blogCount = max(0, min(3, (int) ($settings['blog_display_count'] ?? 3)));
+    $footerServicesCount = max(1, min(12, (int) ($settings['footer_services_count'] ?? 5)));
+
+    $caseStudies = [
+        [
+            'image' => $mediaUrl('case1_image', 'images/case1.jpg'),
+            'alt' => 'Global Enterprise Compliance',
+            'tag' => 'Risk & Compliance',
+            'title' => 'Enhancing Compliance Framework for a Global Enterprise',
+            'service' => 'Risk & Compliance',
+        ],
+        [
+            'image' => $mediaUrl('case2_image', 'images/case2.jpg'),
+            'alt' => 'Financial Firm Cyber Defense',
+            'tag' => 'Cyber Security',
+            'title' => 'Strengthening Cyber Defenses for a Financial Firm',
+            'service' => 'Cyber Security',
+        ],
+        [
+            'image' => $mediaUrl('case3_image', 'images/case3.jpg'),
+            'alt' => 'High-Profile Digital Forensics',
+            'tag' => 'Forensic Investigation',
+            'title' => 'Digital Forensics for a High-Profile Case',
+            'service' => 'Forensic Investigation',
+        ],
+    ];
+
+    $blogPosts = [
+        [
+            'image' => $mediaUrl('blog1_image', 'images/blog1.jpg'),
+            'alt' => 'Top 5 Cyber Security Trends for 2027',
+            'date' => 'Dec 10, 2026',
+            'title' => 'Top 5 Cyber Security Trends for 2027',
+        ],
+        [
+            'image' => $mediaUrl('blog2_image', 'images/blog2.jpg'),
+            'alt' => 'Understanding the Latest Regulatory Changes',
+            'date' => 'Dec 05, 2026',
+            'title' => 'Understanding the Latest Regulatory Changes',
+        ],
+        [
+            'image' => $mediaUrl('blog3_image', 'images/blog3.jpg'),
+            'alt' => 'How AI is Transforming Business Consulting',
+            'date' => 'Nov 28, 2026',
+            'title' => 'How AI is Transforming Business Consulting',
+        ],
+    ];
+
+    $subServiceGroups = [
+        'forensic-investigations' => [
+            'label' => 'Forensic Investigations',
+            'items' => [
+                [
+                    'title' => 'Anti-Money Laundering (AML) and Know Your Customers (KYC)',
+                    'short' => 'Strengthen financial crime controls with end-to-end AML compliance reviews, transaction monitoring, and enhanced KYC verification.',
+                    'points' => [
+                        'Customer Due Diligence (CDD) & Enhanced Due Diligence (EDD)',
+                        'Suspicious transaction analysis & regulatory reporting support',
+                        'AML policy design, risk scoring & internal audit readiness',
+                        'Sanctions, PEP & adverse media screening workflows',
+                    ],
+                ],
+                [
+                    'title' => 'Credit card Frauds',
+                    'short' => 'Rapid investigation of card-not-present, skimming, identity theft, and internal payment-channel fraud to minimize financial loss.',
+                    'points' => [
+                        'Compromised card & merchant transaction trail reconstruction',
+                        'Chargeback dispute evidence & root-cause analysis',
+                        'Insider collusion & payment gateway vulnerability review',
+                        'Preventive fraud control recommendations & reporting',
+                    ],
+                ],
+                [
+                    'title' => 'E-discovery & Cyber Forensics',
+                    'short' => 'Court-admissible digital evidence collection, forensic imaging, and e-discovery review with strict chain-of-custody standards.',
+                    'points' => [
+                        'Laptop, server, cloud & mobile device forensic acquisition',
+                        'Deleted data recovery, email & chat artifact analysis',
+                        'Legal hold management & e-discovery document production',
+                        'Data exfiltration, IP theft & insider-threat investigations',
+                    ],
+                ],
+                [
+                    'title' => 'Mystery Shopping/Mystery Audit',
+                    'short' => 'Discreet on-ground and digital audits to evaluate compliance, customer experience, cash handling, and ethical standards.',
+                    'points' => [
+                        'Undercover branch, retail & dealership compliance checks',
+                        'Sales ethics, mis-selling & SOP adherence audits',
+                        'Call center & digital customer journey evaluations',
+                        'Actionable scorecard reporting with photographic proof',
+                    ],
+                ],
+            ],
+        ],
+        'due-diligence' => [
+            'label' => 'Due Diligence',
+            'items' => [
+                [
+                    'title' => 'Corporate Due Diligence Service',
+                    'short' => 'Comprehensive pre-investment and M&A intelligence covering corporate ownership, litigation, regulatory filings, and market standing.',
+                    'points' => [
+                        'Beneficial ownership & group structure mapping',
+                        'Civil, criminal & regulatory litigation history checks',
+                        'Financial health, insolvency & lien/charge verification',
+                        'Discreet industry source & reputation checks',
+                    ],
+                ],
+                [
+                    'title' => 'Counterparty Due Diligence',
+                    'short' => 'Vet vendors, distributors, joint-venture partners, and agents before onboarding to reduce operational and compliance exposure.',
+                    'points' => [
+                        'Third-party registration, licensing & tax verification',
+                        'Global sanctions, watchlists & debarment screening',
+                        'FCPA / UKBA anti-bribery risk evaluation',
+                        'Ongoing monitoring alerts for adverse changes',
+                    ],
+                ],
+                [
+                    'title' => 'Integrity Due Diligence',
+                    'short' => 'Deep reputational and ethical background checks on promoters, executives, and key decision-makers across jurisdictions.',
+                    'points' => [
+                        'Political exposure (PEP) & conflict-of-interest checks',
+                        'Adverse media, social footprint & controversy screening',
+                        'Human-source inquiries on leadership integrity',
+                        'Executive summary risk ratings for boards & investors',
+                    ],
+                ],
+                [
+                    'title' => 'NGO Due Diligence Service',
+                    'short' => 'Verify credibility, governance, funding transparency, and statutory compliance of NGOs and CSR implementation partners.',
+                    'points' => [
+                        'Trust/society registration, 12A, 80G & FCRA checks',
+                        'On-site project & beneficiary verification audits',
+                        'Trustee background & related-party conflict reviews',
+                        'Fund-utilization integrity & CSR compliance reporting',
+                    ],
+                ],
+            ],
+        ],
+        'security-risk-consulting' => [
+            'label' => 'Security & Risk Consulting',
+            'items' => [
+                [
+                    'title' => 'Crisis Management and Business Continuity Planning',
+                    'short' => 'Build resilient response playbooks, crisis command structures, and BCP/DR plans to keep critical operations running.',
+                    'points' => [
+                        'Business Impact Analysis (BIA) & risk assessment',
+                        'Crisis management manuals & escalation matrices',
+                        'Tabletop simulations & emergency response drills',
+                        'ISO 22301-aligned continuity & recovery frameworks',
+                    ],
+                ],
+                [
+                    'title' => 'Embedded Resources',
+                    'short' => 'Deploy experienced security, risk, and compliance specialists directly inside your organization for seamless operational support.',
+                    'points' => [
+                        'On-site regional security managers & analysts',
+                        'Risk, investigation & compliance program coordinators',
+                        'Flexible short-term and long-term deployment models',
+                        'Backed by Netrika’s central intelligence & advisory team',
+                    ],
+                ],
+                [
+                    'title' => 'Executive Protection',
+                    'short' => 'Discreet, intelligence-led close protection, journey management, and travel risk support for leadership and VIPs.',
+                    'points' => [
+                        'Threat assessments & advance route reconnaissance',
+                        'Trained close protection officers & secure transport',
+                        'Event, AGM & high-profile visit security planning',
+                        '24/7 travel advisory & emergency extraction coordination',
+                    ],
+                ],
+                [
+                    'title' => 'Security Audits',
+                    'short' => 'Independent physical and procedural audits for corporate offices, plants, warehouses, and data centers to close security gaps.',
+                    'points' => [
+                        'Site Threat & Vulnerability Risk Assessments (TVRA)',
+                        'Guard force, access control & CCTV effectiveness review',
+                        'Supply-chain, cargo & warehouse security audits',
+                        'Prioritized remediation roadmap with cost benchmarks',
+                    ],
+                ],
+                [
+                    'title' => 'Security and Engineering Design',
+                    'short' => 'End-to-end physical security architecture, electronic surveillance design, and integrated command-center engineering.',
+                    'points' => [
+                        'Perimeter protection, ACS & IP CCTV system design',
+                        'SOC / Command Center layout & technology specification',
+                        'BOQ preparation, vendor evaluation & tender support',
+                        'Project supervision, commissioning & acceptance testing',
+                    ],
+                ],
+            ],
+        ],
+    ];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,8 +273,26 @@
                 <li class="has-dd">
                     <a href="#services" class="dd-trigger">Services <span class="caret">▾</span></a>
                     <div class="dd">
+                        <?php $__currentLoopData = $subServiceGroups; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $groupKey => $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <div class="dd-group">
+                                <a href="#sub-services"><?php echo e($group['label']); ?> <span class="sub-arrow">›</span></a>
+                                <div class="dd-sub">
+                                    <?php $__currentLoopData = $group['items']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sub): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <a href="#sub-services"
+                                           data-sub-detail
+                                           data-category="<?php echo e($group['label']); ?>"
+                                           data-title="<?php echo e($sub['title']); ?>"
+                                           data-desc="<?php echo e($sub['short']); ?>"
+                                           data-points="<?php echo e(implode('|', $sub['points'])); ?>"><?php echo e($sub['title']); ?></a>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                </div>
+                            </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        <hr style="border:0;border-top:1px solid #edf2fa;margin:6px 4px;">
                         <?php $__currentLoopData = $allServices; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $svc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <a href="#contact" data-open-contact data-service="<?php echo e($svc->title); ?>"><?php echo e($svc->title); ?></a>
+                            <?php if(!in_array($svc->title, ['Forensic Investigation', 'Forensic Investigations', 'Due Diligence', 'Security & Risk Consulting'], true)): ?>
+                                <a href="#contact" data-open-contact data-service="<?php echo e($svc->title); ?>"><?php echo e($svc->title); ?></a>
+                            <?php endif; ?>
                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                     </div>
                 </li>
@@ -101,20 +324,20 @@
 <!-- Hero Slider -->
 <div class="hero" id="home">
     <div class="slide on">
-        <div class="bg" style="background-image:url('<?php echo e(asset('images/hero1.jpg')); ?>')"></div>
+        <div class="bg" style="background-image:url('<?php echo e($mediaUrl('hero_slide1_image', 'images/hero1.jpg')); ?>')"></div>
         <div class="wrap">
             <div class="eyebrow"><?php echo e($settings['hero_eyebrow'] ?? 'STRATEGY • TECHNOLOGY • TRANSFORMATION'); ?></div>
             <h1><?php echo e($settings['hero_title'] ?? 'Building a Smarter Future'); ?> <em><?php echo e($settings['hero_title_highlight'] ?? 'Together'); ?></em></h1>
             <p><?php echo e($settings['hero_subtitle'] ?? 'We help organizations navigate change, harness technology, and achieve sustainable growth.'); ?></p>
             <div class="btns">
                 <a href="#services" class="btn">Explore Our Services <svg class="i"><use href="#arrow"/></svg></a>
-                <a href="#about" class="btn ghost">▷ Watch Video</a>
+                <a href="#" class="btn ghost" data-open-video data-video-url="<?php echo e($heroVideoUrl); ?>">▷ Watch Video</a>
             </div>
         </div>
     </div>
 
     <div class="slide">
-        <div class="bg" style="background-image:url('<?php echo e(asset('images/case1.jpg')); ?>')"></div>
+        <div class="bg" style="background-image:url('<?php echo e($mediaUrl('hero_slide2_image', 'images/case1.jpg')); ?>')"></div>
         <div class="wrap">
             <div class="eyebrow">CYBER SECURITY • RISK • COMPLIANCE</div>
             <h1>Protecting What<br>Matters <em>Most</em></h1>
@@ -127,7 +350,7 @@
     </div>
 
     <div class="slide">
-        <div class="bg" style="background-image:url('<?php echo e(asset('images/about.jpg')); ?>')"></div>
+        <div class="bg" style="background-image:url('<?php echo e($mediaUrl('hero_slide3_image', 'images/about.jpg')); ?>')"></div>
         <div class="wrap">
             <div class="eyebrow">INVESTIGATION • DUE DILIGENCE • TRUST</div>
             <h1>Uncover the Truth,<br>Decide with <em>Confidence</em></h1>
@@ -153,7 +376,7 @@
             <p><?php echo e($settings['services_subtext'] ?? 'From strategy to execution, we offer comprehensive services to meet your business needs.'); ?></p>
         </div>
 
-        <div class="cards">
+        <div class="cards" style="grid-template-columns: repeat(<?php echo e($servicesCols); ?>, 1fr);">
             <?php $__currentLoopData = $featuredServices; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $service): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                 <div class="card">
                     <div class="ic">
@@ -172,11 +395,57 @@
     </div>
 </section>
 
+<!-- Specialized Sub-Services (Frontend Showcase) -->
+<section class="subservices" id="sub-services">
+    <div class="wrap">
+        <div class="head">
+            <span class="lab">Sub Services</span>
+            <h2>Specialized Consulting Solutions</h2>
+            <p>Explore our focused practice areas under Forensic Investigations, Due Diligence, and Security &amp; Risk Consulting.</p>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+            <?php $__currentLoopData = $subServiceGroups; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $groupKey => $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <button type="button"
+                        class="sub-tab <?php echo e($loop->first ? 'active' : ''); ?>"
+                        data-tab="<?php echo e($groupKey); ?>"
+                        role="tab"><?php echo e($group['label']); ?></button>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </div>
+
+        <?php $__currentLoopData = $subServiceGroups; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $groupKey => $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <div class="sub-panel <?php echo e($loop->first ? 'active' : ''); ?>" data-panel="<?php echo e($groupKey); ?>">
+                <div class="sub-grid <?php echo e(count($group['items']) === 5 ? 'cols-5' : ''); ?>">
+                    <?php $__currentLoopData = $group['items']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sub): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <div class="sub-card">
+                            <span class="sub-badge"><?php echo e($group['label']); ?></span>
+                            <h3><?php echo e($sub['title']); ?></h3>
+                            <p><?php echo e($sub['short']); ?></p>
+                            <div class="sub-card-actions">
+                                <a href="#"
+                                   data-sub-detail
+                                   data-category="<?php echo e($group['label']); ?>"
+                                   data-title="<?php echo e($sub['title']); ?>"
+                                   data-desc="<?php echo e($sub['short']); ?>"
+                                   data-points="<?php echo e(implode('|', $sub['points'])); ?>">View Details →</a>
+                                <a href="#contact"
+                                   class="sub-enquire"
+                                   data-open-contact
+                                   data-service="<?php echo e($sub['title']); ?>">Enquire →</a>
+                            </div>
+                        </div>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </div>
+            </div>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    </div>
+</section>
+
 <!-- About Netrika -->
 <section class="about" id="about">
     <div class="wrap">
         <div class="pic">
-            <img src="<?php echo e(asset('images/about.jpg')); ?>" alt="Netrika Consulting Executive Team" width="460" height="270" loading="lazy">
+            <img src="<?php echo e($mediaUrl('about_image', 'images/about.jpg')); ?>" alt="Netrika Consulting Executive Team" width="460" height="270" loading="lazy">
         </div>
 
         <div>
@@ -233,7 +502,7 @@
             </div>
         </div>
 
-        <div class="cta1" id="contact">
+        <div class="cta1" id="contact" style="background-image:linear-gradient(115deg, rgba(6, 21, 52, 0.94) 0%, rgba(11, 59, 134, 0.78) 100%), url('<?php echo e($ctaBgUrl); ?>');">
             <h3><?php echo e($settings['cta_card_title'] ?? "Let's Build Something Great Together"); ?></h3>
             <p><?php echo e($settings['cta_card_text'] ?? 'Get in touch with our experts today.'); ?></p>
             <a href="#contact" class="btn white sm" data-open-contact>Contact Us <svg class="i"><use href="#arrow"/></svg></a>
@@ -241,6 +510,7 @@
     </div>
 </section>
 
+<?php if($caseCount > 0): ?>
 <!-- Case Studies -->
 <section class="work" id="case-studies">
     <div class="wrap">
@@ -249,36 +519,21 @@
             <a class="va" href="#contact" data-open-contact>View All Case Studies →</a>
         </div>
 
-        <div class="cs">
-            <a href="#contact" data-open-contact data-service="Risk & Compliance">
-                <img class="ph" src="<?php echo e(asset('images/case1.jpg')); ?>" alt="Global Enterprise Compliance" width="180" height="145" loading="lazy">
-                <div class="tx">
-                    <span class="tag">Risk &amp; Compliance</span>
-                    <h4>Enhancing Compliance Framework for a Global Enterprise</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
-
-            <a href="#contact" data-open-contact data-service="Cyber Security">
-                <img class="ph" src="<?php echo e(asset('images/case2.jpg')); ?>" alt="Financial Firm Cyber Defense" width="180" height="145" loading="lazy">
-                <div class="tx">
-                    <span class="tag">Cyber Security</span>
-                    <h4>Strengthening Cyber Defenses for a Financial Firm</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
-
-            <a href="#contact" data-open-contact data-service="Forensic Investigation">
-                <img class="ph" src="<?php echo e(asset('images/case3.jpg')); ?>" alt="High-Profile Digital Forensics" width="180" height="145" loading="lazy">
-                <div class="tx">
-                    <span class="tag">Forensic Investigation</span>
-                    <h4>Digital Forensics for a High-Profile Case</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
+        <div class="cs" style="grid-template-columns: repeat(<?php echo e($caseCount); ?>, 1fr);">
+            <?php $__currentLoopData = array_slice($caseStudies, 0, $caseCount); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $cs): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <a href="#contact" data-open-contact data-service="<?php echo e($cs['service']); ?>">
+                    <img class="ph" src="<?php echo e($cs['image']); ?>" alt="<?php echo e($cs['alt']); ?>" width="180" height="145" loading="lazy">
+                    <div class="tx">
+                        <span class="tag"><?php echo e($cs['tag']); ?></span>
+                        <h4><?php echo e($cs['title']); ?></h4>
+                        <span class="more" style="margin:0">Read More →</span>
+                    </div>
+                </a>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 <!-- Testimonials -->
 <section class="test" id="testimonials">
@@ -295,7 +550,7 @@
                     <div class="q">“</div>
                     <p>Netrika's expertise and commitment have been instrumental in our success. Their team is professional, responsive and truly understands our needs.</p>
                     <div class="who">
-                        <img class="av" src="<?php echo e(asset('images/avatar1.jpg')); ?>" alt="Priya Sharma" width="36" height="36" loading="lazy">
+                        <img class="av" src="<?php echo e($mediaUrl('testimonial1_avatar', 'images/avatar1.jpg')); ?>" alt="Priya Sharma" width="36" height="36" loading="lazy">
                         <div><b>Priya Sharma</b><small>CEO, Global Enterprises</small></div>
                     </div>
                 </div>
@@ -321,6 +576,7 @@
     </div>
 </section>
 
+<?php if($blogCount > 0): ?>
 <!-- Blog / Insights -->
 <section class="blog" id="insights">
     <div class="wrap">
@@ -329,39 +585,24 @@
             <a class="va" href="#contact" data-open-contact>View All Articles →</a>
         </div>
 
-        <div class="bl">
-            <a href="#contact" data-open-contact>
-                <img class="ph" src="<?php echo e(asset('images/blog1.jpg')); ?>" alt="Top 5 Cyber Security Trends for 2027" width="160" height="145" loading="lazy">
-                <div class="tx">
-                    <small><svg class="i"><use href="#cal"/></svg> Dec 10, 2026</small>
-                    <h4>Top 5 Cyber Security Trends for 2027</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
-
-            <a href="#contact" data-open-contact>
-                <img class="ph" src="<?php echo e(asset('images/blog2.jpg')); ?>" alt="Understanding the Latest Regulatory Changes" width="160" height="145" loading="lazy">
-                <div class="tx">
-                    <small><svg class="i"><use href="#cal"/></svg> Dec 05, 2026</small>
-                    <h4>Understanding the Latest Regulatory Changes</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
-
-            <a href="#contact" data-open-contact>
-                <img class="ph" src="<?php echo e(asset('images/blog3.jpg')); ?>" alt="How AI is Transforming Business Consulting" width="160" height="145" loading="lazy">
-                <div class="tx">
-                    <small><svg class="i"><use href="#cal"/></svg> Nov 28, 2026</small>
-                    <h4>How AI is Transforming Business Consulting</h4>
-                    <span class="more" style="margin:0">Read More →</span>
-                </div>
-            </a>
+        <div class="bl" style="grid-template-columns: repeat(<?php echo e($blogCount); ?>, 1fr);">
+            <?php $__currentLoopData = array_slice($blogPosts, 0, $blogCount); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $post): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <a href="#contact" data-open-contact>
+                    <img class="ph" src="<?php echo e($post['image']); ?>" alt="<?php echo e($post['alt']); ?>" width="160" height="145" loading="lazy">
+                    <div class="tx">
+                        <small><svg class="i"><use href="#cal"/></svg> <?php echo e($post['date']); ?></small>
+                        <h4><?php echo e($post['title']); ?></h4>
+                        <span class="more" style="margin:0">Read More →</span>
+                    </div>
+                </a>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 <!-- Bottom CTA Banner -->
-<section class="band">
+<section class="band" style="background-image:linear-gradient(100deg, rgba(6, 26, 69, 0.94) 0%, rgba(11, 74, 160, 0.85) 60%, rgba(10, 58, 133, 0.88) 100%), url('<?php echo e($ctaBgUrl); ?>');">
     <div class="wrap">
         <div>
             <h3><?php echo e($settings['cta_band_title'] ?? 'Ready to Transform Your Business?'); ?></h3>
@@ -400,7 +641,7 @@
             <div>
                 <h5>Our Services</h5>
                 <ul>
-                    <?php $__currentLoopData = $allServices->take(5); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $svc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <?php $__currentLoopData = $allServices->take($footerServicesCount); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $svc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         <li><a href="#services"><?php echo e($svc->title); ?></a></li>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </ul>
@@ -458,12 +699,21 @@
                 <label for="cPhone">Phone Number</label>
                 <input id="cPhone" name="phone" type="tel" placeholder="+91 98765 43210">
             </div>
+            <input type="hidden" name="subject" id="modalSubject" value="">
+
             <div class="form-group">
-                <label for="modalService">Service of Interest</label>
+                <label for="modalService">Select Service</label>
                 <select id="modalService" name="service_id">
-                    <option value="">General Consultation</option>
+                    <option value="">Select Service</option>
                     <?php $__currentLoopData = $allServices; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $svc): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         <option value="<?php echo e($svc->id); ?>"><?php echo e($svc->title); ?></option>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    <?php $__currentLoopData = $subServiceGroups; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <optgroup label="<?php echo e($group['label']); ?> — Sub Services">
+                            <?php $__currentLoopData = $group['items']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sub): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                <option value=""><?php echo e($sub['title']); ?></option>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                        </optgroup>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </select>
             </div>
@@ -474,6 +724,28 @@
             <button type="submit" class="btn">Send Message <svg class="i"><use href="#arrow"/></svg></button>
             <div id="demoFormStatus" class="form-status"></div>
         </form>
+    </div>
+</div>
+
+<!-- YouTube Watch Video Popup Modal -->
+<div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Company Video">
+    <div class="video-modal-box">
+        <button class="modal-close" id="closeVideoModal" aria-label="Close Video">×</button>
+        <div class="video-frame-wrap">
+            <iframe id="videoFrame" src="" title="Netrika Consulting Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- Sub-Service Detail Popup Modal (Frontend Only) -->
+<div class="modal-backdrop" id="subServiceModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
+    <div class="sub-modal-box">
+        <button class="modal-close" id="closeSubServiceModal" aria-label="Close">×</button>
+        <span class="tag" id="subModalCategory">Sub Service</span>
+        <h3 id="subModalTitle">Sub Service Title</h3>
+        <p id="subModalDesc"></p>
+        <ul class="sub-detail-list" id="subModalPoints"></ul>
+        <a href="#contact" class="btn" id="subModalEnquire">Request Consultation <svg class="i"><use href="#arrow"/></svg></a>
     </div>
 </div>
 

@@ -111,11 +111,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openModal(serviceName = '') {
         if (!modal) return;
-        if (serviceName && modalServiceSelect) {
-            const match = [...modalServiceSelect.options].find(
-                (opt) => opt.value.toLowerCase() === serviceName.toLowerCase()
-            );
-            if (match) modalServiceSelect.value = match.value;
+        if (modalServiceSelect) {
+            if (serviceName) {
+                const target = serviceName.toLowerCase();
+                const match = [...modalServiceSelect.options].find(
+                    (opt) => opt.textContent.trim().toLowerCase() === target || opt.value.toLowerCase() === target
+                );
+                if (match) {
+                    modalServiceSelect.value = match.value;
+                    const subjectInput = $('#modalSubject');
+                    if (subjectInput) subjectInput.value = serviceName;
+                }
+            } else {
+                modalServiceSelect.value = '';
+            }
         }
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -138,6 +147,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modal) {
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
+        });
+    }
+
+    if (modalServiceSelect) {
+        modalServiceSelect.addEventListener('change', () => {
+            const subjectInput = $('#modalSubject');
+            if (!subjectInput) return;
+            const selected = modalServiceSelect.options[modalServiceSelect.selectedIndex];
+            subjectInput.value = selected && selected.textContent.trim() !== 'Select Service'
+                ? selected.textContent.trim()
+                : '';
         });
     }
 
@@ -180,6 +200,138 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
             }
+        });
+    }
+
+    // YouTube Watch Video Popup Modal
+    const videoModal = $('#videoModal');
+    const videoFrame = $('#videoFrame');
+    const closeVideoBtn = $('#closeVideoModal');
+
+    function toYouTubeEmbedUrl(url) {
+        if (!url) return '';
+        let videoId = '';
+        const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+        const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+        const embedMatch = url.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+
+        if (shortMatch) videoId = shortMatch[1];
+        else if (watchMatch) videoId = watchMatch[1];
+        else if (embedMatch) videoId = embedMatch[1];
+
+        return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0` : url;
+    }
+
+    function closeVideoModal() {
+        if (!videoModal) return;
+        videoModal.classList.remove('open');
+        if (videoFrame) videoFrame.src = '';
+        document.body.style.overflow = '';
+    }
+
+    $$('[data-open-video]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!videoModal || !videoFrame) return;
+            const embedUrl = toYouTubeEmbedUrl(btn.dataset.videoUrl || '');
+            if (!embedUrl) return;
+            videoFrame.src = embedUrl;
+            videoModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeVideoModal);
+    if (videoModal) {
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) closeVideoModal();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeVideoModal();
+            closeSubServiceModal();
+        }
+    });
+
+    // Mobile nested dropdown toggle inside Services menu
+    $$('.dd-group > a').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            if (window.innerWidth <= 980) {
+                e.preventDefault();
+                e.stopPropagation();
+                link.parentElement.classList.toggle('open');
+            }
+        });
+    });
+
+    // Sub-Services Category Tabs
+    const subTabs = $$('.sub-tab');
+    const subPanels = $$('.sub-panel');
+    subTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            subTabs.forEach((t) => t.classList.toggle('active', t === tab));
+            subPanels.forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
+        });
+    });
+
+    // Sub-Service Detail Popup Modal (Frontend Only)
+    const subModal = $('#subServiceModal');
+    const subModalCategory = $('#subModalCategory');
+    const subModalTitle = $('#subModalTitle');
+    const subModalDesc = $('#subModalDesc');
+    const subModalPoints = $('#subModalPoints');
+    const subModalEnquire = $('#subModalEnquire');
+    const closeSubModalBtn = $('#closeSubServiceModal');
+
+    function closeSubServiceModal() {
+        if (!subModal) return;
+        subModal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    $$('[data-sub-detail]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!subModal) return;
+            const title = el.dataset.title || '';
+            const category = el.dataset.category || '';
+            const desc = el.dataset.desc || '';
+            const points = (el.dataset.points || '').split('|').filter(Boolean);
+
+            if (subModalCategory) subModalCategory.textContent = category;
+            if (subModalTitle) subModalTitle.textContent = title;
+            if (subModalDesc) subModalDesc.textContent = desc;
+            if (subModalPoints) {
+                subModalPoints.innerHTML = points.map((pt) => `<li>${pt}</li>`).join('');
+            }
+            if (subModalEnquire) {
+                subModalEnquire.dataset.service = category;
+                subModalEnquire.dataset.subService = title;
+            }
+
+            subModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    if (closeSubModalBtn) closeSubModalBtn.addEventListener('click', closeSubServiceModal);
+    if (subModal) {
+        subModal.addEventListener('click', (e) => {
+            if (e.target === subModal) closeSubServiceModal();
+        });
+    }
+    if (subModalEnquire) {
+        subModalEnquire.addEventListener('click', (e) => {
+            e.preventDefault();
+            const serviceLabel = subModalEnquire.dataset.subService || subModalEnquire.dataset.service || '';
+            closeSubServiceModal();
+            openModal(subModalEnquire.dataset.service || '');
+            const subjectInput = $('#modalSubject');
+            if (subjectInput && serviceLabel) subjectInput.value = serviceLabel;
         });
     }
 });

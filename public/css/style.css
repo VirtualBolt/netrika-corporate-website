@@ -44,10 +44,10 @@ img {
 }
 
 .wrap {
-    max-width: 1380px;
-    width: 92%;
+    max-width: 1760px;
+    width: 97%;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 16px;
 }
 
 svg.i {
@@ -200,6 +200,232 @@ nav > ul > li > a.act {
 .dd a:hover {
     background: var(--sky);
     color: var(--blue);
+}
+
+/* Nested sub-service flyout inside Services dropdown */
+.dd-group {
+    position: relative;
+}
+
+.dd-group > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dd-group > a .sub-arrow {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.dd-sub {
+    position: absolute;
+    top: -6px;
+    left: calc(100% + 4px);
+    min-width: 280px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(10, 31, 68, 0.16);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(6px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    z-index: 60;
+}
+
+.dd-group:hover > .dd-sub,
+.dd-group.open > .dd-sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.dd-sub a {
+    font-size: 12px;
+    padding: 8px 12px;
+    line-height: 1.35;
+}
+
+/* Sub-Services Tabbed Showcase Section (Frontend Only) */
+.subservices {
+    background: #f6f9fe;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 54px 0;
+}
+
+.sub-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.sub-tab {
+    background: #ffffff;
+    color: var(--navy);
+    border: 1px solid #d4e1f3;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font: 600 13px 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sub-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.sub-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(11, 111, 224, 0.24);
+}
+
+.sub-panel {
+    display: none;
+}
+
+.sub-panel.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+}
+
+.sub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.sub-grid.cols-5 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.sub-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 22px;
+    box-shadow: 0 4px 16px rgba(10, 31, 68, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.sub-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(11, 111, 224, 0.13);
+    border-color: #b7d3fa;
+}
+
+.sub-card .sub-badge {
+    align-self: flex-start;
+    background: #e8f2ff;
+    color: var(--blue);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.sub-card h3 {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.sub-card p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.sub-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #edf2fa;
+}
+
+.sub-card-actions a {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+.sub-card-actions a:hover {
+    text-decoration: underline;
+}
+
+.sub-card-actions .sub-enquire {
+    color: var(--navy);
+    font-weight: 500;
+}
+
+/* Sub-Service Detail Modal */
+.sub-modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 580px;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 24px 60px rgba(6, 21, 52, 0.35);
+    position: relative;
+}
+
+.sub-modal-box h3 {
+    font-size: 21px;
+    color: var(--navy);
+    margin: 8px 0 10px;
+    line-height: 1.3;
+}
+
+.sub-modal-box p {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.sub-detail-list {
+    background: #f5f9ff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+.sub-detail-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.sub-detail-list li:last-child {
+    margin-bottom: 0;
+}
+
+.sub-detail-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 700;
 }
 
 li.open > .dd {
@@ -1131,6 +1357,42 @@ footer .logo-text small {
     display: block;
 }
 
+/* YouTube Video Popup Modal */
+.video-modal-box {
+    background: #061534;
+    width: 100%;
+    max-width: 920px;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    position: relative;
+}
+
+.video-modal-box .modal-close {
+    top: -42px;
+    right: 0;
+    color: #ffffff;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.video-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000000;
+}
+
+.video-frame-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
     .cards {
@@ -1209,6 +1471,31 @@ footer .logo-text small {
         padding: 0 0 8px 14px;
     }
 
+    .dd-sub {
+        position: static;
+        box-shadow: none;
+        border: 0;
+        min-width: 0;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 0 0 6px 14px;
+    }
+
+    .dd-group:hover > .dd-sub {
+        display: none;
+    }
+
+    .dd-group.open > .dd-sub {
+        display: block;
+    }
+
+    .sub-grid,
+    .sub-grid.cols-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     li.open > .dd {
         display: block;
     }
@@ -1233,6 +1520,11 @@ footer .logo-text small {
 
     .cards {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .sub-grid,
+    .sub-grid.cols-5 {
+        grid-template-columns: 1fr;
     }
 
     .about .wrap {
